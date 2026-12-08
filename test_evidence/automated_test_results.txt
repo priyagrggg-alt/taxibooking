@@ -1,5 +1,5 @@
 Taxi Booking System - automated test run
-Date: 2026-12-02 20:12
+Date: 2026-12-08 23:08
 MySQL: mysql  Ver 26.10.0 for macos27.2 on arm64 (Homebrew)
 Python: Python 3.14.10
 Command: python -m unittest -v test_taxi_system
@@ -47,7 +47,7 @@ Wrong password or unknown username is rejected ... ok
 test_only_admin_can_assign (test_taxi_system.TaxiSystemTests.test_only_admin_can_assign)
 A customer or driver cannot assign drivers ... ok
 test_password_is_not_stored_in_plain_text (test_taxi_system.TaxiSystemTests.test_password_is_not_stored_in_plain_text)
-Passwords are saved as a salted hash, not as plain text ... ok
+Passwords are saved as a hash, not as plain text ... ok
 test_reassigning_replaces_the_driver (test_taxi_system.TaxiSystemTests.test_reassigning_replaces_the_driver)
 Giving a booking a new driver replaces the old assignment (never two rows) ... ok
 test_register_customer (test_taxi_system.TaxiSystemTests.test_register_customer)
@@ -64,6 +64,6 @@ test_update_that_causes_clash_removes_driver (test_taxi_system.TaxiSystemTests.t
 If an edit makes the driver double-booked, the driver is removed ... ok
 
 ----------------------------------------------------------------------
-Ran 29 tests in 0.314s
+Ran 29 tests in 0.328s
 
 OK

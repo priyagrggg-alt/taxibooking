@@ -19,7 +19,6 @@ A Python taxi booking system for customers, drivers and administrators.
 | `cli.py` | Text-based menu |
 | `gui.py` | Tkinter graphical interface |
 | `test_taxi_system.py` | 29 automated tests |
-| `diagrams/` | UML use case, activity and class diagrams, and the ERD |
 | `test_evidence/` | Saved output of the automated tests and a full text-menu test transcript |
 
 ## Setup (macOS)
@@ -90,5 +89,3 @@ The tests use a separate database called `taxi_booking_test`, so your real data 
 | `drivers` | Details only drivers have: licence number, vehicle registration (both unique) | PK/FK `driver_id` -> `users` |
 | `bookings` | One trip: pickup, drop-off, date/time, status | PK `booking_id`, FK `customer_id` -> `customers` |
 | `driver_assignments` | Which driver an admin gave a booking, and when | PK `assignment_id`, FK `booking_id` (unique) -> `bookings`, `driver_id` -> `drivers`, `assigned_by` -> `users` |
-
-The ERD is in `diagrams/erd.png`.
