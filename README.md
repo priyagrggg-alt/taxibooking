@@ -19,9 +19,7 @@ A Python taxi booking system for customers, drivers and administrators.
 | `cli.py` | Text-based menu |
 | `gui.py` | Tkinter graphical interface |
 | `test_taxi_system.py` | 29 automated tests |
-| `schema.sql` | The table design, for reference (the program creates the tables itself) |
-| `diagrams/` | UML use case, activity and class diagrams, and the ERD (PlantUML source + PNG images) |
-| `seed_demo_data.py` | Adds example customers and bookings for a demo |
+| `diagrams/` | UML use case, activity and class diagrams, and the ERD |
 | `test_evidence/` | Saved output of the automated tests and a full text-menu test transcript |
 
 ## Setup (macOS)

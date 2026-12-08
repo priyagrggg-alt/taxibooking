@@ -1,23 +1,18 @@
-"""
-validation.py
--------------
-Small functions that check what the user typed. Each one either returns a
-clean value or raises ValidationError with a message we can show the user.
-Both the text menu and the GUI use these, so the rules are only written once.
-"""
+# Functions that check what the user typed before it is saved.
 
-import re
 from datetime import datetime
 
 import config
 
 
 class ValidationError(Exception):
-    """Raised when the user enters something that is not allowed."""
+    pass
 
 
-def require_text(value, field_name, max_length=255):
-    value = (value or "").strip()
+def check_text(value, field_name, max_length=255):
+    if value is None:
+        value = ""
+    value = value.strip()
     if value == "":
         raise ValidationError(f"{field_name} cannot be empty.")
     if len(value) > max_length:
@@ -25,55 +20,52 @@ def require_text(value, field_name, max_length=255):
     return value
 
 
-def validate_username(username):
-    username = require_text(username, "Username", 50)
-    if not re.fullmatch(r"[A-Za-z0-9_]{3,50}", username):
+def check_username(username):
+    username = check_text(username, "Username", 50)
+    if len(username) < 3 or not username.replace("_", "").isalnum():
         raise ValidationError("Username must be at least 3 characters and only use "
                               "letters, numbers or _.")
     return username
 
 
-def validate_password(password):
+def check_password(password):
     if password is None or len(password) < 6:
         raise ValidationError("Password must be at least 6 characters long.")
     return password
 
 
-def validate_email(email):
-    email = require_text(email, "Email", 100)
-    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+def check_email(email):
+    email = check_text(email, "Email", 100)
+    parts = email.split("@")
+    if len(parts) != 2 or parts[0] == "" or "." not in parts[1] or " " in email:
         raise ValidationError("Please enter a valid email address, e.g. name@gmail.com.")
     return email
 
 
-def validate_phone(phone):
-    phone = require_text(phone, "Phone number", 20)
-    # Allow spaces and a leading +, but the rest must be digits
-    digits = phone.replace(" ", "").lstrip("+")
-    if not digits.isdigit() or not 10 <= len(digits) <= 15:
+def check_phone(phone):
+    phone = check_text(phone, "Phone number", 20)
+    digits = phone.replace(" ", "").replace("+", "")
+    if not digits.isdigit() or len(digits) < 10 or len(digits) > 15:
         raise ValidationError("Phone number must contain 10 to 15 digits.")
     return phone
 
 
-def validate_code(value, field_name):
-    """
-    Used for a driver's licence number and vehicle registration: 4 to 20
-    letters, numbers, spaces or dashes, e.g. '01-06-00012345' or 'BA 1 PA 2345'.
-    """
-    value = require_text(value, field_name, 20).upper()
-    if not re.fullmatch(r"[A-Z0-9 -]{4,20}", value):
+# Used for licence numbers and vehicle numbers like 'BA 1 PA 2345'
+def check_code(value, field_name):
+    value = check_text(value, field_name, 20).upper()
+    letters_only = value.replace(" ", "").replace("-", "")
+    if len(value) < 4 or not letters_only.isalnum():
         raise ValidationError(f"{field_name} must be 4 to 20 letters, numbers, "
                               "spaces or dashes.")
     return value
 
 
-def validate_pickup_datetime(date_text, time_text):
-    """Turn 'YYYY-MM-DD' and 'HH:MM' into a datetime that is in the future."""
-    date_text = (date_text or "").strip()
-    time_text = (time_text or "").strip()
+def check_pickup_time(date_text, time_text):
+    if date_text is None or time_text is None:
+        raise ValidationError("Date must look like 2026-12-25 and time like 14:30.")
+    text = date_text.strip() + " " + time_text.strip()
     try:
-        pickup = datetime.strptime(date_text + " " + time_text,
-                                   config.DATE_FORMAT + " " + config.TIME_FORMAT)
+        pickup = datetime.strptime(text, config.DATE_FORMAT + " " + config.TIME_FORMAT)
     except ValueError:
         raise ValidationError("Date must look like 2026-12-25 and time like 14:30.")
 
@@ -82,9 +74,9 @@ def validate_pickup_datetime(date_text, time_text):
     return pickup
 
 
-def validate_locations(pickup, dropoff):
-    pickup = require_text(pickup, "Pickup location")
-    dropoff = require_text(dropoff, "Drop-off location")
+def check_locations(pickup, dropoff):
+    pickup = check_text(pickup, "Pickup location")
+    dropoff = check_text(dropoff, "Drop-off location")
     if pickup.lower() == dropoff.lower():
         raise ValidationError("Pickup and drop-off locations cannot be the same.")
     return pickup, dropoff
