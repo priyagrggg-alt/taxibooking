@@ -1,0 +1,47 @@
+@startuml
+title Taxi Booking System - Use Case Diagram
+left to right direction
+skinparam packageStyle rectangle
+
+actor Customer
+actor Driver
+actor Administrator as Admin
+
+rectangle "Taxi Booking System" {
+  usecase "Register" as UC_Register
+  usecase "Login" as UC_Login
+  usecase "Book a Taxi" as UC_Book
+  usecase "View My Bookings" as UC_ViewMine
+  usecase "Update a Booking" as UC_Update
+  usecase "Cancel a Booking" as UC_Cancel
+  usecase "View Assigned Trips" as UC_Trips
+  usecase "Mark Trip Completed" as UC_Complete
+  usecase "View All Bookings" as UC_ViewAll
+  usecase "Assign Driver to Booking" as UC_Assign
+  usecase "Check Driver Has\nNo Overlapping Trip" as UC_Overlap
+  usecase "Add Driver" as UC_AddDriver
+  usecase "View Drivers and Customers" as UC_ViewUsers
+  usecase "Validate Booking Details" as UC_Validate
+}
+
+Customer --> UC_Register
+Customer --> UC_Login
+Customer --> UC_Book
+Customer --> UC_ViewMine
+Customer --> UC_Update
+Customer --> UC_Cancel
+
+Driver --> UC_Login
+Driver --> UC_Trips
+Driver --> UC_Complete
+
+Admin --> UC_Login
+Admin --> UC_ViewAll
+Admin --> UC_Assign
+Admin --> UC_AddDriver
+Admin --> UC_ViewUsers
+
+UC_Assign ..> UC_Overlap : <<include>>
+UC_Book ..> UC_Validate : <<include>>
+UC_Update ..> UC_Validate : <<include>>
+@enduml

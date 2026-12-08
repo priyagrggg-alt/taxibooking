@@ -1,0 +1,696 @@
+Taxi Booking System - text menu test transcript
+Date: 2026-12-02 20:12  (typed input is shown after each prompt; passwords as *)
+
+============================================================
+                    TAXI BOOKING SYSTEM                     
+============================================================
+1. Login
+2. Register as a new customer
+3. Exit
+Choose an option: 2
+
+============================================================
+                   CUSTOMER REGISTRATION                    
+============================================================
+Full name: Anisha Shrestha
+Address: Baneshwor-10, Kathmandu
+Phone number: 9841234567
+Email: anisha-at-example
+Choose a username: anisha
+Choose a password (min 6 characters): *********
+Error: Please enter a valid email address, e.g. name@gmail.com.
+
+============================================================
+                    TAXI BOOKING SYSTEM                     
+============================================================
+1. Login
+2. Register as a new customer
+3. Exit
+Choose an option: 2
+
+============================================================
+                   CUSTOMER REGISTRATION                    
+============================================================
+Full name: Anisha Shrestha
+Address: Baneshwor-10, Kathmandu
+Phone number: 9841234567
+Email: anisha@gmail.com
+Choose a username: anisha
+Choose a password (min 6 characters): *********
+Registration successful! You can now log in as 'anisha'.
+
+============================================================
+                    TAXI BOOKING SYSTEM                     
+============================================================
+1. Login
+2. Register as a new customer
+3. Exit
+Choose an option: 2
+
+============================================================
+                   CUSTOMER REGISTRATION                    
+============================================================
+Full name: Bikash Tamang
+Address: Lakeside-6, Pokhara
+Phone number: 9801234567
+Email: bikash@gmail.com
+Choose a username: bikash
+Choose a password (min 6 characters): *********
+Registration successful! You can now log in as 'bikash'.
+
+============================================================
+                    TAXI BOOKING SYSTEM                     
+============================================================
+1. Login
+2. Register as a new customer
+3. Exit
+Choose an option: 1
+
+============================================================
+                           LOGIN                            
+============================================================
+Username: anisha
+Password: **********
+Error: Incorrect username or password.
+
+============================================================
+                    TAXI BOOKING SYSTEM                     
+============================================================
+1. Login
+2. Register as a new customer
+3. Exit
+Choose an option: 1
+
+============================================================
+                           LOGIN                            
+============================================================
+Username: anisha
+Password: *********
+
+Welcome, Anisha Shrestha!
+
+============================================================
+              CUSTOMER MENU - Anisha Shrestha               
+============================================================
+1. Book a taxi
+2. View my bookings
+3. Update a booking
+4. Cancel a booking
+5. Logout
+Choose an option: 1
+
+============================================================
+                        BOOK A TAXI                         
+============================================================
+Pickup location: Tribhuvan International Airport
+Drop-off location: Thamel
+Date (YYYY-MM-DD): 2026-12-01
+Time (HH:MM, 24 hour): 10:00
+Error: The pickup date and time must be in the future.
+
+============================================================
+              CUSTOMER MENU - Anisha Shrestha               
+============================================================
+1. Book a taxi
+2. View my bookings
+3. Update a booking
+4. Cancel a booking
+5. Logout
+Choose an option: 1
+
+============================================================
+                        BOOK A TAXI                         
+============================================================
+Pickup location: Tribhuvan International Airport
+Drop-off location: Thamel
+Date (YYYY-MM-DD): 2026-12-03
+Time (HH:MM, 24 hour): 10:00
+Booking #1 created. An administrator will assign a driver soon.
+
+============================================================
+              CUSTOMER MENU - Anisha Shrestha               
+============================================================
+1. Book a taxi
+2. View my bookings
+3. Update a booking
+4. Cancel a booking
+5. Logout
+Choose an option: 1
+
+============================================================
+                        BOOK A TAXI                         
+============================================================
+Pickup location: New Road
+Drop-off location: Bhaktapur Durbar Square
+Date (YYYY-MM-DD): 2026-12-03
+Time (HH:MM, 24 hour): 14:00
+Booking #2 created. An administrator will assign a driver soon.
+
+============================================================
+              CUSTOMER MENU - Anisha Shrestha               
+============================================================
+1. Book a taxi
+2. View my bookings
+3. Update a booking
+4. Cancel a booking
+5. Logout
+Choose an option: 2
+ID   Date        Time   Pickup                           Drop-off                         Customer           Driver             Status
+---------------------------------------------------------------------------------------------------------------------------------------
+1    2026-12-03  10:00  Tribhuvan International Airport  Thamel                           Anisha Shrestha    Not assigned       Pending
+2    2026-12-03  14:00  New Road                         Bhaktapur Durbar Square          Anisha Shrestha    Not assigned       Pending
+
+============================================================
+              CUSTOMER MENU - Anisha Shrestha               
+============================================================
+1. Book a taxi
+2. View my bookings
+3. Update a booking
+4. Cancel a booking
+5. Logout
+Choose an option: 5
+
+============================================================
+                    TAXI BOOKING SYSTEM                     
+============================================================
+1. Login
+2. Register as a new customer
+3. Exit
+Choose an option: 1
+
+============================================================
+                           LOGIN                            
+============================================================
+Username: bikash
+Password: *********
+
+Welcome, Bikash Tamang!
+
+============================================================
+               CUSTOMER MENU - Bikash Tamang                
+============================================================
+1. Book a taxi
+2. View my bookings
+3. Update a booking
+4. Cancel a booking
+5. Logout
+Choose an option: 1
+
+============================================================
+                        BOOK A TAXI                         
+============================================================
+Pickup location: Patan Durbar Square
+Drop-off location: Tribhuvan International Airport
+Date (YYYY-MM-DD): 2026-12-03
+Time (HH:MM, 24 hour): 10:30
+Booking #3 created. An administrator will assign a driver soon.
+
+============================================================
+               CUSTOMER MENU - Bikash Tamang                
+============================================================
+1. Book a taxi
+2. View my bookings
+3. Update a booking
+4. Cancel a booking
+5. Logout
+Choose an option: 5
+
+============================================================
+                    TAXI BOOKING SYSTEM                     
+============================================================
+1. Login
+2. Register as a new customer
+3. Exit
+Choose an option: 1
+
+============================================================
+                           LOGIN                            
+============================================================
+Username: admin
+Password: ********
+
+Welcome, System Administrator!
+
+============================================================
+             ADMIN MENU - System Administrator              
+============================================================
+1. View all bookings
+2. View bookings waiting for a driver
+3. Assign a driver to a booking
+4. View all drivers
+5. Add a new driver
+6. View all customers
+7. Logout
+Choose an option: 4
+ID   Name                   Username     Phone          Email                        Details
+------------------------------------------------------------------------------------------------------------------------
+2    Ram Bahadur Thapa      driver1      9851111111     ram@nepaltaxi.com.np         Licence 01-06-00012345, Vehicle BA 1 PA 2345
+3    Sita Gurung            driver2      9862222222     sita@nepaltaxi.com.np        Licence 03-01-00067890, Vehicle GA 2 PA 6789
+
+============================================================
+             ADMIN MENU - System Administrator              
+============================================================
+1. View all bookings
+2. View bookings waiting for a driver
+3. Assign a driver to a booking
+4. View all drivers
+5. Add a new driver
+6. View all customers
+7. Logout
+Choose an option: 5
+
+============================================================
+                      ADD A NEW DRIVER                      
+============================================================
+Driver's full name: Hari Magar
+Phone number: 9813333333
+Email: hari@nepaltaxi.com.np
+Driving licence number: 05-02-00034567
+Vehicle registration number: BA 3 PA 4567
+Username: driver3
+Password (min 6 characters): *********
+Driver 'Hari Magar' added. They can now log in as 'driver3'.
+
+============================================================
+             ADMIN MENU - System Administrator              
+============================================================
+1. View all bookings
+2. View bookings waiting for a driver
+3. Assign a driver to a booking
+4. View all drivers
+5. Add a new driver
+6. View all customers
+7. Logout
+Choose an option: 5
+
+============================================================
+                      ADD A NEW DRIVER                      
+============================================================
+Driver's full name: Gopal Karki
+Phone number: 9824444444
+Email: gopal@nepaltaxi.com.np
+Driving licence number: 07-01-00045678
+Vehicle registration number: BA 1 PA 2345
+Username: driver4
+Password (min 6 characters): *********
+Error: Vehicle BA 1 PA 2345 is already registered.
+
+============================================================
+             ADMIN MENU - System Administrator              
+============================================================
+1. View all bookings
+2. View bookings waiting for a driver
+3. Assign a driver to a booking
+4. View all drivers
+5. Add a new driver
+6. View all customers
+7. Logout
+Choose an option: 4
+ID   Name                   Username     Phone          Email                        Details
+------------------------------------------------------------------------------------------------------------------------
+6    Hari Magar             driver3      9813333333     hari@nepaltaxi.com.np        Licence 05-02-00034567, Vehicle BA 3 PA 4567
+2    Ram Bahadur Thapa      driver1      9851111111     ram@nepaltaxi.com.np         Licence 01-06-00012345, Vehicle BA 1 PA 2345
+3    Sita Gurung            driver2      9862222222     sita@nepaltaxi.com.np        Licence 03-01-00067890, Vehicle GA 2 PA 6789
+
+============================================================
+             ADMIN MENU - System Administrator              
+============================================================
+1. View all bookings
+2. View bookings waiting for a driver
+3. Assign a driver to a booking
+4. View all drivers
+5. Add a new driver
+6. View all customers
+7. Logout
+Choose an option: 2
+ID   Date        Time   Pickup                           Drop-off                         Customer           Driver             Status
+---------------------------------------------------------------------------------------------------------------------------------------
+1    2026-12-03  10:00  Tribhuvan International Airport  Thamel                           Anisha Shrestha    Not assigned       Pending
+3    2026-12-03  10:30  Patan Durbar Square              Tribhuvan International Airport  Bikash Tamang      Not assigned       Pending
+2    2026-12-03  14:00  New Road                         Bhaktapur Durbar Square          Anisha Shrestha    Not assigned       Pending
+
+============================================================
+             ADMIN MENU - System Administrator              
+============================================================
+1. View all bookings
+2. View bookings waiting for a driver
+3. Assign a driver to a booking
+4. View all drivers
+5. Add a new driver
+6. View all customers
+7. Logout
+Choose an option: 3
+
+============================================================
+                      ASSIGN A DRIVER                       
+============================================================
+ID   Date        Time   Pickup                           Drop-off                         Customer           Driver             Status
+---------------------------------------------------------------------------------------------------------------------------------------
+1    2026-12-03  10:00  Tribhuvan International Airport  Thamel                           Anisha Shrestha    Not assigned       Pending
+3    2026-12-03  10:30  Patan Durbar Square              Tribhuvan International Airport  Bikash Tamang      Not assigned       Pending
+2    2026-12-03  14:00  New Road                         Bhaktapur Durbar Square          Anisha Shrestha    Not assigned       Pending
+Enter the booking ID: 1
+
+Drivers free at that time:
+ID   Name                   Username     Phone          Email                        Details
+------------------------------------------------------------------------------------------------------------------------
+6    Hari Magar             driver3      9813333333     hari@nepaltaxi.com.np        Licence 05-02-00034567, Vehicle BA 3 PA 4567
+2    Ram Bahadur Thapa      driver1      9851111111     ram@nepaltaxi.com.np         Licence 01-06-00012345, Vehicle BA 1 PA 2345
+3    Sita Gurung            driver2      9862222222     sita@nepaltaxi.com.np        Licence 03-01-00067890, Vehicle GA 2 PA 6789
+Enter the driver ID: 2
+Ram Bahadur Thapa has been assigned to booking #1.
+
+============================================================
+             ADMIN MENU - System Administrator              
+============================================================
+1. View all bookings
+2. View bookings waiting for a driver
+3. Assign a driver to a booking
+4. View all drivers
+5. Add a new driver
+6. View all customers
+7. Logout
+Choose an option: 3
+
+============================================================
+                      ASSIGN A DRIVER                       
+============================================================
+ID   Date        Time   Pickup                           Drop-off                         Customer           Driver             Status
+---------------------------------------------------------------------------------------------------------------------------------------
+3    2026-12-03  10:30  Patan Durbar Square              Tribhuvan International Airport  Bikash Tamang      Not assigned       Pending
+2    2026-12-03  14:00  New Road                         Bhaktapur Durbar Square          Anisha Shrestha    Not assigned       Pending
+Enter the booking ID: 3
+
+Drivers free at that time:
+ID   Name                   Username     Phone          Email                        Details
+------------------------------------------------------------------------------------------------------------------------
+6    Hari Magar             driver3      9813333333     hari@nepaltaxi.com.np        Licence 05-02-00034567, Vehicle BA 3 PA 4567
+3    Sita Gurung            driver2      9862222222     sita@nepaltaxi.com.np        Licence 03-01-00067890, Vehicle GA 2 PA 6789
+Enter the driver ID: 2
+Error: Ram Bahadur Thapa already has trip #1 at 10:00 on 2026-12-03. Trips cannot overlap.
+
+============================================================
+             ADMIN MENU - System Administrator              
+============================================================
+1. View all bookings
+2. View bookings waiting for a driver
+3. Assign a driver to a booking
+4. View all drivers
+5. Add a new driver
+6. View all customers
+7. Logout
+Choose an option: 3
+
+============================================================
+                      ASSIGN A DRIVER                       
+============================================================
+ID   Date        Time   Pickup                           Drop-off                         Customer           Driver             Status
+---------------------------------------------------------------------------------------------------------------------------------------
+3    2026-12-03  10:30  Patan Durbar Square              Tribhuvan International Airport  Bikash Tamang      Not assigned       Pending
+2    2026-12-03  14:00  New Road                         Bhaktapur Durbar Square          Anisha Shrestha    Not assigned       Pending
+Enter the booking ID: 3
+
+Drivers free at that time:
+ID   Name                   Username     Phone          Email                        Details
+------------------------------------------------------------------------------------------------------------------------
+6    Hari Magar             driver3      9813333333     hari@nepaltaxi.com.np        Licence 05-02-00034567, Vehicle BA 3 PA 4567
+3    Sita Gurung            driver2      9862222222     sita@nepaltaxi.com.np        Licence 03-01-00067890, Vehicle GA 2 PA 6789
+Enter the driver ID: 3
+Sita Gurung has been assigned to booking #3.
+
+============================================================
+             ADMIN MENU - System Administrator              
+============================================================
+1. View all bookings
+2. View bookings waiting for a driver
+3. Assign a driver to a booking
+4. View all drivers
+5. Add a new driver
+6. View all customers
+7. Logout
+Choose an option: 3
+
+============================================================
+                      ASSIGN A DRIVER                       
+============================================================
+ID   Date        Time   Pickup                           Drop-off                         Customer           Driver             Status
+---------------------------------------------------------------------------------------------------------------------------------------
+2    2026-12-03  14:00  New Road                         Bhaktapur Durbar Square          Anisha Shrestha    Not assigned       Pending
+Enter the booking ID: 2
+
+Drivers free at that time:
+ID   Name                   Username     Phone          Email                        Details
+------------------------------------------------------------------------------------------------------------------------
+6    Hari Magar             driver3      9813333333     hari@nepaltaxi.com.np        Licence 05-02-00034567, Vehicle BA 3 PA 4567
+2    Ram Bahadur Thapa      driver1      9851111111     ram@nepaltaxi.com.np         Licence 01-06-00012345, Vehicle BA 1 PA 2345
+3    Sita Gurung            driver2      9862222222     sita@nepaltaxi.com.np        Licence 03-01-00067890, Vehicle GA 2 PA 6789
+Enter the driver ID: 2
+Ram Bahadur Thapa has been assigned to booking #2.
+
+============================================================
+             ADMIN MENU - System Administrator              
+============================================================
+1. View all bookings
+2. View bookings waiting for a driver
+3. Assign a driver to a booking
+4. View all drivers
+5. Add a new driver
+6. View all customers
+7. Logout
+Choose an option: 1
+ID   Date        Time   Pickup                           Drop-off                         Customer           Driver             Status
+---------------------------------------------------------------------------------------------------------------------------------------
+1    2026-12-03  10:00  Tribhuvan International Airport  Thamel                           Anisha Shrestha    Ram Bahadur Thapa  Assigned
+3    2026-12-03  10:30  Patan Durbar Square              Tribhuvan International Airport  Bikash Tamang      Sita Gurung        Assigned
+2    2026-12-03  14:00  New Road                         Bhaktapur Durbar Square          Anisha Shrestha    Ram Bahadur Thapa  Assigned
+
+============================================================
+             ADMIN MENU - System Administrator              
+============================================================
+1. View all bookings
+2. View bookings waiting for a driver
+3. Assign a driver to a booking
+4. View all drivers
+5. Add a new driver
+6. View all customers
+7. Logout
+Choose an option: 6
+ID   Name                   Username     Phone          Email                        Details
+------------------------------------------------------------------------------------------------------------------------
+4    Anisha Shrestha        anisha       9841234567     anisha@gmail.com             Baneshwor-10, Kathmandu
+5    Bikash Tamang          bikash       9801234567     bikash@gmail.com             Lakeside-6, Pokhara
+
+============================================================
+             ADMIN MENU - System Administrator              
+============================================================
+1. View all bookings
+2. View bookings waiting for a driver
+3. Assign a driver to a booking
+4. View all drivers
+5. Add a new driver
+6. View all customers
+7. Logout
+Choose an option: 7
+
+============================================================
+                    TAXI BOOKING SYSTEM                     
+============================================================
+1. Login
+2. Register as a new customer
+3. Exit
+Choose an option: 1
+
+============================================================
+                           LOGIN                            
+============================================================
+Username: anisha
+Password: *********
+
+Welcome, Anisha Shrestha!
+
+============================================================
+              CUSTOMER MENU - Anisha Shrestha               
+============================================================
+1. Book a taxi
+2. View my bookings
+3. Update a booking
+4. Cancel a booking
+5. Logout
+Choose an option: 3
+
+============================================================
+                      UPDATE A BOOKING                      
+============================================================
+ID   Date        Time   Pickup                           Drop-off                         Customer           Driver             Status
+---------------------------------------------------------------------------------------------------------------------------------------
+1    2026-12-03  10:00  Tribhuvan International Airport  Thamel                           Anisha Shrestha    Ram Bahadur Thapa  Assigned
+2    2026-12-03  14:00  New Road                         Bhaktapur Durbar Square          Anisha Shrestha    Ram Bahadur Thapa  Assigned
+Enter the ID of the booking to update: 2
+Press Enter to keep the current value.
+Pickup location [New Road]: 
+Drop-off location [Bhaktapur Durbar Square]: 
+Date [2026-12-03]: 
+Time [14:00]: 10:30
+Booking updated. Your driver is busy at the new time, so an administrator will assign a new driver.
+
+============================================================
+              CUSTOMER MENU - Anisha Shrestha               
+============================================================
+1. Book a taxi
+2. View my bookings
+3. Update a booking
+4. Cancel a booking
+5. Logout
+Choose an option: 4
+
+============================================================
+                      CANCEL A BOOKING                      
+============================================================
+ID   Date        Time   Pickup                           Drop-off                         Customer           Driver             Status
+---------------------------------------------------------------------------------------------------------------------------------------
+1    2026-12-03  10:00  Tribhuvan International Airport  Thamel                           Anisha Shrestha    Ram Bahadur Thapa  Assigned
+2    2026-12-03  10:30  New Road                         Bhaktapur Durbar Square          Anisha Shrestha    Not assigned       Pending
+Enter the ID of the booking to cancel: 2
+Are you sure you want to cancel booking #2? (y/n): y
+Booking #2 has been cancelled.
+
+============================================================
+              CUSTOMER MENU - Anisha Shrestha               
+============================================================
+1. Book a taxi
+2. View my bookings
+3. Update a booking
+4. Cancel a booking
+5. Logout
+Choose an option: 2
+ID   Date        Time   Pickup                           Drop-off                         Customer           Driver             Status
+---------------------------------------------------------------------------------------------------------------------------------------
+1    2026-12-03  10:00  Tribhuvan International Airport  Thamel                           Anisha Shrestha    Ram Bahadur Thapa  Assigned
+2    2026-12-03  10:30  New Road                         Bhaktapur Durbar Square          Anisha Shrestha    Not assigned       Cancelled
+
+============================================================
+              CUSTOMER MENU - Anisha Shrestha               
+============================================================
+1. Book a taxi
+2. View my bookings
+3. Update a booking
+4. Cancel a booking
+5. Logout
+Choose an option: 5
+
+============================================================
+                    TAXI BOOKING SYSTEM                     
+============================================================
+1. Login
+2. Register as a new customer
+3. Exit
+Choose an option: 1
+
+============================================================
+                           LOGIN                            
+============================================================
+Username: driver1
+Password: *********
+
+Welcome, Ram Bahadur Thapa!
+
+============================================================
+              DRIVER MENU - Ram Bahadur Thapa               
+============================================================
+1. View my upcoming trips
+2. View all my trips (history)
+3. Mark a trip as completed
+4. Logout
+Choose an option: 1
+ID   Date        Time   Pickup                           Drop-off                         Customer           Driver             Status
+---------------------------------------------------------------------------------------------------------------------------------------
+1    2026-12-03  10:00  Tribhuvan International Airport  Thamel                           Anisha Shrestha    Ram Bahadur Thapa  Assigned
+
+============================================================
+              DRIVER MENU - Ram Bahadur Thapa               
+============================================================
+1. View my upcoming trips
+2. View all my trips (history)
+3. Mark a trip as completed
+4. Logout
+Choose an option: 3
+ID   Date        Time   Pickup                           Drop-off                         Customer           Driver             Status
+---------------------------------------------------------------------------------------------------------------------------------------
+1    2026-12-03  10:00  Tribhuvan International Airport  Thamel                           Anisha Shrestha    Ram Bahadur Thapa  Assigned
+Enter the trip ID you completed: 1
+Trip #1 marked as completed.
+
+============================================================
+              DRIVER MENU - Ram Bahadur Thapa               
+============================================================
+1. View my upcoming trips
+2. View all my trips (history)
+3. Mark a trip as completed
+4. Logout
+Choose an option: 2
+ID   Date        Time   Pickup                           Drop-off                         Customer           Driver             Status
+---------------------------------------------------------------------------------------------------------------------------------------
+1    2026-12-03  10:00  Tribhuvan International Airport  Thamel                           Anisha Shrestha    Ram Bahadur Thapa  Completed
+
+============================================================
+              DRIVER MENU - Ram Bahadur Thapa               
+============================================================
+1. View my upcoming trips
+2. View all my trips (history)
+3. Mark a trip as completed
+4. Logout
+Choose an option: 4
+
+============================================================
+                    TAXI BOOKING SYSTEM                     
+============================================================
+1. Login
+2. Register as a new customer
+3. Exit
+Choose an option: 1
+
+============================================================
+                           LOGIN                            
+============================================================
+Username: admin
+Password: ********
+
+Welcome, System Administrator!
+
+============================================================
+             ADMIN MENU - System Administrator              
+============================================================
+1. View all bookings
+2. View bookings waiting for a driver
+3. Assign a driver to a booking
+4. View all drivers
+5. Add a new driver
+6. View all customers
+7. Logout
+Choose an option: 1
+ID   Date        Time   Pickup                           Drop-off                         Customer           Driver             Status
+---------------------------------------------------------------------------------------------------------------------------------------
+1    2026-12-03  10:00  Tribhuvan International Airport  Thamel                           Anisha Shrestha    Ram Bahadur Thapa  Completed
+2    2026-12-03  10:30  New Road                         Bhaktapur Durbar Square          Anisha Shrestha    Not assigned       Cancelled
+3    2026-12-03  10:30  Patan Durbar Square              Tribhuvan International Airport  Bikash Tamang      Sita Gurung        Assigned
+
+============================================================
+             ADMIN MENU - System Administrator              
+============================================================
+1. View all bookings
+2. View bookings waiting for a driver
+3. Assign a driver to a booking
+4. View all drivers
+5. Add a new driver
+6. View all customers
+7. Logout
+Choose an option: 7
+
+============================================================
+                    TAXI BOOKING SYSTEM                     
+============================================================
+1. Login
+2. Register as a new customer
+3. Exit
+Choose an option: 3
+Goodbye! All data has been saved.
