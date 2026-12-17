@@ -1,14 +1,3 @@
--- schema.sql
--- The program creates these tables automatically (see database.py).
--- This file is only here for reference / for creating the database by hand.
---
--- The design is normalised to Third Normal Form (3NF):
---   users              details every account has (login, name, contact)
---   customers          details only customers have (address)
---   drivers            details only drivers have (licence, vehicle)
---   bookings           one row per trip requested by a customer
---   driver_assignments which driver an admin gave each booking, and when
-
 CREATE DATABASE IF NOT EXISTS taxi_booking;
 USE taxi_booking;
 

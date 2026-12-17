@@ -1,13 +1,3 @@
-"""
-main.py
--------
-Start the Taxi Booking System.
-
-    python main.py          -> asks which version you want
-    python main.py --cli    -> text menu
-    python main.py --gui    -> Tkinter window
-"""
-
 import sys
 
 

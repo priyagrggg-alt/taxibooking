@@ -4,3 +4,11 @@ __pycache__/
 .DS_Store
 ~$*
 .env
+
+# Only the source code goes to GitHub
+*.docx
+*.pdf
+README.md
+diagrams/
+test_evidence/
+report_screenshots/

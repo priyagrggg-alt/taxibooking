@@ -1,11 +1,3 @@
-"""
-validation.py
--------------
-Small functions that check what the user typed. Each one either returns a
-clean value or raises ValidationError with a message we can show the user.
-Both the text menu and the GUI use these, so the rules are only written once.
-"""
-
 import re
 from datetime import datetime
 
@@ -13,7 +5,7 @@ import config
 
 
 class ValidationError(Exception):
-    """Raised when the user enters something that is not allowed."""
+    pass
 
 
 def require_text(value, field_name, max_length=255):
@@ -48,7 +40,6 @@ def validate_email(email):
 
 def validate_phone(phone):
     phone = require_text(phone, "Phone number", 20)
-    # Allow spaces and a leading +, but the rest must be digits
     digits = phone.replace(" ", "").lstrip("+")
     if not digits.isdigit() or not 10 <= len(digits) <= 15:
         raise ValidationError("Phone number must contain 10 to 15 digits.")
@@ -56,10 +47,6 @@ def validate_phone(phone):
 
 
 def validate_code(value, field_name):
-    """
-    Used for a driver's licence number and vehicle registration: 4 to 20
-    letters, numbers, spaces or dashes, e.g. '01-06-00012345' or 'BA 1 PA 2345'.
-    """
     value = require_text(value, field_name, 20).upper()
     if not re.fullmatch(r"[A-Z0-9 -]{4,20}", value):
         raise ValidationError(f"{field_name} must be 4 to 20 letters, numbers, "
@@ -68,7 +55,6 @@ def validate_code(value, field_name):
 
 
 def validate_pickup_datetime(date_text, time_text):
-    """Turn 'YYYY-MM-DD' and 'HH:MM' into a datetime that is in the future."""
     date_text = (date_text or "").strip()
     time_text = (time_text or "").strip()
     try:

@@ -1,14 +1,3 @@
-"""
-test_taxi_system.py
--------------------
-Automated tests for the Taxi Booking System.
-
-They use a SEPARATE database called 'taxi_booking_test', so your real data is
-never touched. Every test starts with empty tables.
-
-Run with:  python -m unittest -v test_taxi_system
-"""
-
 import unittest
 from datetime import datetime, timedelta
 
@@ -20,13 +9,11 @@ from validation import ValidationError
 
 
 def future(days=1, hour=10, minute=0):
-    """Return (date_text, time_text) for a time in the future."""
     when = (datetime.now() + timedelta(days=days)).replace(hour=hour, minute=minute)
     return when.strftime(config.DATE_FORMAT), when.strftime(config.TIME_FORMAT)
 
 
 class TaxiSystemTests(unittest.TestCase):
-
     @classmethod
     def setUpClass(cls):
         cls.db = Database(database="taxi_booking_test")
@@ -37,7 +24,7 @@ class TaxiSystemTests(unittest.TestCase):
 
     def setUp(self):
         self.db.clear_all_data()
-        self.system = TaxiSystem(self.db)   # also creates admin + 2 drivers
+        self.system = TaxiSystem(self.db)
         self.customer = self.system.register_customer(
             "anisha", "anisha123", "Anisha Shrestha", "Baneshwor-10, Kathmandu",
             "9841234567", "anisha@gmail.com")
@@ -51,9 +38,6 @@ class TaxiSystemTests(unittest.TestCase):
         return self.system.create_booking(customer.user_id, "Tribhuvan International Airport",
                                           "Thamel", date_text, time_text)
 
-    # ------------------------------------------------------------------
-    # 1. Registering customers
-    # ------------------------------------------------------------------
     def test_register_customer(self):
         """Customer can register with name, address, phone and email"""
         self.assertIsInstance(self.customer, Customer)
@@ -83,9 +67,6 @@ class TaxiSystemTests(unittest.TestCase):
         row = self.db.fetch_one("SELECT password_hash FROM users WHERE username = 'anisha'")
         self.assertNotIn("anisha123", row["password_hash"])
 
-    # ------------------------------------------------------------------
-    # 2. Login for all three roles
-    # ------------------------------------------------------------------
     def test_login_all_roles(self):
         """Customer, driver and admin can all log in with the same login method"""
         self.assertIsInstance(self.system.login("anisha", "anisha123"), Customer)
@@ -99,9 +80,6 @@ class TaxiSystemTests(unittest.TestCase):
         with self.assertRaises(ValidationError):
             self.system.login("nobody", "whatever")
 
-    # ------------------------------------------------------------------
-    # 3. Booking trips
-    # ------------------------------------------------------------------
     def test_book_trip(self):
         """Customer can book a taxi; it starts as Pending with no driver"""
         booking = self.book()
@@ -126,9 +104,6 @@ class TaxiSystemTests(unittest.TestCase):
             self.system.create_booking(self.customer.user_id, "Kathmandu", "kathmandu",
                                        date_text, time_text)
 
-    # ------------------------------------------------------------------
-    # 4. Editing and cancelling trips
-    # ------------------------------------------------------------------
     def test_update_booking(self):
         """Customer can change the locations and time of a booking"""
         booking = self.book()
@@ -159,9 +134,6 @@ class TaxiSystemTests(unittest.TestCase):
             self.system.update_booking(bikash.user_id, booking.booking_id, "X", "Y",
                                        date_text, time_text)
 
-    # ------------------------------------------------------------------
-    # 5. Assigning drivers
-    # ------------------------------------------------------------------
     def test_assign_driver(self):
         """Admin can assign a driver, and the driver then sees the trip"""
         booking = self.book()
@@ -176,13 +148,12 @@ class TaxiSystemTests(unittest.TestCase):
     def test_driver_cannot_have_overlapping_trips(self):
         """Same driver cannot get two trips that overlap in time"""
         first = self.book(hour=10, minute=0)
-        second = self.book(hour=10, minute=30)   # starts during the first trip
+        second = self.book(hour=10, minute=30)
         self.system.assign_driver(first.booking_id, self.driver1.user_id, self.admin.user_id)
 
         with self.assertRaises(ValidationError):
             self.system.assign_driver(second.booking_id, self.driver1.user_id, self.admin.user_id)
 
-        # A different driver is fine
         self.system.assign_driver(second.booking_id, self.driver2.user_id, self.admin.user_id)
 
     def test_trips_back_to_back_are_allowed(self):
@@ -238,9 +209,6 @@ class TaxiSystemTests(unittest.TestCase):
         self.system.complete_trip(self.driver1.user_id, booking.booking_id)
         self.assertEqual(self.system.get_booking(booking.booking_id).status, Booking.COMPLETED)
 
-    # ------------------------------------------------------------------
-    # 6. Normalised database (3NF) - five tables
-    # ------------------------------------------------------------------
     def test_customer_address_stored_in_customers_table(self):
         """The address is saved in 'customers', not in 'users'"""
         row = self.db.fetch_one("SELECT address FROM customers WHERE customer_id = %s",
@@ -323,14 +291,11 @@ class TaxiSystemTests(unittest.TestCase):
         self.assertIn("Licence", self.driver1.details())
         self.assertEqual(self.admin.details(), "Administrator")
 
-    # ------------------------------------------------------------------
-    # 7. File handling / persistence
-    # ------------------------------------------------------------------
     def test_data_is_saved_between_runs(self):
         """Data is still there after closing and reopening the system"""
         booking = self.book()
         self.db.close()
-        self.__class__.db = Database(database="taxi_booking_test")   # "restart"
+        self.__class__.db = Database(database="taxi_booking_test")
         new_system = TaxiSystem(self.__class__.db)
         reloaded = new_system.get_booking(booking.booking_id)
         self.assertEqual(reloaded.pickup_location, "Tribhuvan International Airport")

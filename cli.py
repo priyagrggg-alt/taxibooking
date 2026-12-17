@@ -1,10 +1,3 @@
-"""
-cli.py
-------
-The text-based menu version of the Taxi Booking System.
-Run it with:  python cli.py
-"""
-
 from getpass import getpass
 
 from database import DatabaseError
@@ -21,7 +14,6 @@ def print_title(title):
 
 
 def print_bookings(bookings):
-    """Print a list of bookings as a simple table."""
     if not bookings:
         print("No bookings to show.")
         return
@@ -35,7 +27,6 @@ def print_bookings(bookings):
 
 
 def ask_number(prompt):
-    """Keep asking until the user types a whole number."""
     while True:
         text = input(prompt).strip()
         if text.isdigit():
@@ -66,10 +57,6 @@ class TextMenu:
                 print("Invalid option, please try again.")
 
     def run_action(self, action, *args):
-        """
-        Run one of the system's methods and print any error nicely, instead
-        of letting the program crash. Returns the result, or None on error.
-        """
         try:
             return action(*args)
         except ValidationError as e:
@@ -78,9 +65,6 @@ class TextMenu:
             print("Database problem:", e)
         return None
 
-    # ------------------------------------------------------------------
-    # Login and register
-    # ------------------------------------------------------------------
     def login(self):
         print_title("LOGIN")
         username = input("Username: ")
@@ -90,7 +74,6 @@ class TextMenu:
             return
 
         print(f"\nWelcome, {user.name}!")
-        # Same login for everyone; the role decides which menu is shown
         if user.role == "customer":
             self.customer_menu(user)
         elif user.role == "driver":
@@ -111,9 +94,6 @@ class TextMenu:
         if customer:
             print(f"Registration successful! You can now log in as '{customer.username}'.")
 
-    # ------------------------------------------------------------------
-    # Customer menu
-    # ------------------------------------------------------------------
     def customer_menu(self, customer):
         while True:
             print_title(f"CUSTOMER MENU - {customer.name}")
@@ -183,6 +163,9 @@ class TextMenu:
             return
 
         booking_id = ask_number("Enter the ID of the booking to cancel: ")
+        if booking_id not in [b.booking_id for b in active]:
+            print(f"Error: You don't have an active booking with ID {booking_id}.")
+            return
         confirm = input(f"Are you sure you want to cancel booking #{booking_id}? (y/n): ")
         if confirm.strip().lower() != "y":
             print("Cancel aborted.")
@@ -190,9 +173,6 @@ class TextMenu:
         if self.run_action(self.system.cancel_booking, customer.user_id, booking_id):
             print(f"Booking #{booking_id} has been cancelled.")
 
-    # ------------------------------------------------------------------
-    # Driver menu
-    # ------------------------------------------------------------------
     def driver_menu(self, driver):
         while True:
             print_title(f"DRIVER MENU - {driver.name}")
@@ -219,9 +199,6 @@ class TextMenu:
             else:
                 print("Invalid option, please try again.")
 
-    # ------------------------------------------------------------------
-    # Admin menu
-    # ------------------------------------------------------------------
     def admin_menu(self, admin):
         while True:
             print_title(f"ADMIN MENU - {admin.name}")
@@ -258,7 +235,6 @@ class TextMenu:
         print(f"{'ID':<4} {'Name':<22} {'Username':<12} {'Phone':<14} {'Email':<28} Details")
         print("-" * 120)
         for u in users:
-            # u.details() is different for each kind of user (polymorphism)
             print(f"{u.user_id:<4} {u.name[:21]:<22} {u.username[:11]:<12} {u.phone:<14} "
                   f"{u.email[:27]:<28} {u.details()}")
 

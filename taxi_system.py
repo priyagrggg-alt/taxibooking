@@ -1,13 +1,3 @@
-"""
-taxi_system.py
---------------
-The "brain" of the program. TaxiSystem contains every action a user can do
-(register, login, book, update, cancel, assign a driver, ...).
-
-The text menu (cli.py) and the Tkinter GUI (gui.py) both call these same
-methods, so the rules are written only once and both interfaces behave the same.
-"""
-
 import hashlib
 import secrets
 from datetime import datetime
@@ -20,9 +10,6 @@ from validation import (ValidationError, require_text, validate_username,
                         validate_code, validate_pickup_datetime, validate_locations)
 
 
-# ----------------------------------------------------------------------
-# Password helpers - we never store the real password, only a salted hash
-# ----------------------------------------------------------------------
 def hash_password(password, salt=None):
     if salt is None:
         salt = secrets.token_hex(8)
@@ -35,8 +22,6 @@ def check_password(password, stored_hash):
     return hash_password(password, salt) == stored_hash
 
 
-# The SELECT used every time we load users. A user's shared details are in
-# 'users'; the LEFT JOINs add the customer or driver details if there are any.
 USER_SELECT = """
     SELECT u.*, c.address, d.licence_number, d.vehicle_reg
     FROM users u
@@ -44,8 +29,6 @@ USER_SELECT = """
     LEFT JOIN drivers d   ON d.driver_id   = u.user_id
 """
 
-# The SELECT used every time we load bookings. It adds the assigned driver
-# (from driver_assignments, if there is one) and the customer's and driver's names.
 BOOKING_SELECT = """
     SELECT b.*, a.driver_id, cu.name AS customer_name, du.name AS driver_name
     FROM bookings b
@@ -61,7 +44,6 @@ class TaxiSystem:
         self.create_default_accounts()
 
     def create_default_accounts(self):
-        """Make sure there is always an admin (and some drivers) to log in with."""
         if self.db.fetch_one("SELECT user_id FROM users WHERE role = 'admin'") is None:
             a = config.DEFAULT_ADMIN
             with self.db.transaction():
@@ -73,16 +55,7 @@ class TaxiSystem:
                 self.add_driver(d["username"], d["password"], d["name"], d["phone"],
                                 d["email"], d["licence_number"], d["vehicle_reg"])
 
-    # ==================================================================
-    # Accounts
-    # ==================================================================
     def _add_user(self, role, username, password, name, phone, email):
-        """
-        Shared code for creating any kind of user (pattern recognition:
-        customers, drivers and admins all start with a row in 'users').
-        Returns the new user_id. Callers run this inside a transaction and
-        then add the role's own row (customers or drivers table).
-        """
         username = validate_username(username)
         password = validate_password(password)
         name = require_text(name, "Name", 100)
@@ -99,13 +72,6 @@ class TaxiSystem:
         )
 
     def register_customer(self, username, password, name, address, phone, email):
-        """
-        Algorithm for registering a customer:
-          1. check every field is valid
-          2. save the shared details in 'users'
-          3. save the address in 'customers' (same id)
-        Steps 2 and 3 are one transaction: both are saved, or neither is.
-        """
         address = require_text(address, "Address")
         with self.db.transaction():
             user_id = self._add_user("customer", username, password, name, phone, email)
@@ -114,7 +80,6 @@ class TaxiSystem:
         return self.get_user(user_id)
 
     def add_driver(self, username, password, name, phone, email, licence_number, vehicle_reg):
-        """Only the admin screens call this. Same steps as register_customer."""
         licence_number = validate_code(licence_number, "Licence number")
         vehicle_reg = validate_code(vehicle_reg, "Vehicle registration")
         if self.db.fetch_one("SELECT driver_id FROM drivers WHERE licence_number = %s",
@@ -132,10 +97,6 @@ class TaxiSystem:
         return self.get_user(user_id)
 
     def login(self, username, password):
-        """
-        One login method for all three roles. It returns a Customer, Driver
-        or Admin object, and the menu decides what to show from the role.
-        """
         row = self.db.fetch_one(USER_SELECT + " WHERE u.username = %s",
                                 ((username or "").strip(),))
         if row is None or not check_password(password or "", row["password_hash"]):
@@ -156,9 +117,6 @@ class TaxiSystem:
         rows = self.db.fetch_all(USER_SELECT + " WHERE u.role = 'customer' ORDER BY u.name")
         return [User.from_row(r) for r in rows]
 
-    # ==================================================================
-    # Bookings - loading
-    # ==================================================================
     def _load_bookings(self, where="", params=()):
         sql = BOOKING_SELECT + " " + where + " ORDER BY b.pickup_datetime"
         return [Booking.from_row(r) for r in self.db.fetch_all(sql, params)]
@@ -173,7 +131,6 @@ class TaxiSystem:
         return self._load_bookings("WHERE b.customer_id = %s", (customer_id,))
 
     def get_driver_trips(self, driver_id, upcoming_only=True):
-        """Upcoming = assigned to this driver and not yet happened."""
         if upcoming_only:
             return self._load_bookings(
                 "WHERE a.driver_id = %s AND b.status = 'Assigned' AND b.pickup_datetime >= %s",
@@ -186,16 +143,7 @@ class TaxiSystem:
             return self._load_bookings("WHERE b.status = %s", (status,))
         return self._load_bookings()
 
-    # ==================================================================
-    # Bookings - customer actions
-    # ==================================================================
     def create_booking(self, customer_id, pickup, dropoff, date_text, time_text):
-        """
-        Algorithm for booking a trip:
-          1. check the locations are filled in and different
-          2. check the date/time is valid and in the future
-          3. save the booking with status 'Pending' (waiting for a driver)
-        """
         pickup, dropoff = validate_locations(pickup, dropoff)
         pickup_time = validate_pickup_datetime(date_text, time_text)
 
@@ -207,7 +155,6 @@ class TaxiSystem:
         return self.get_booking(booking_id)
 
     def _get_own_active_booking(self, customer_id, booking_id):
-        """Find a booking that belongs to this customer and can still be changed."""
         booking = self.get_booking(booking_id)
         if booking is None or booking.customer_id != customer_id:
             raise ValidationError(f"You don't have a booking with ID {booking_id}.")
@@ -217,11 +164,6 @@ class TaxiSystem:
         return booking
 
     def update_booking(self, customer_id, booking_id, pickup, dropoff, date_text, time_text):
-        """
-        Change the details of a booking. If a driver was already assigned and
-        the new time clashes with another of their trips, the driver is removed
-        so the admin can choose a new one. Returns a message for the user.
-        """
         booking = self._get_own_active_booking(customer_id, booking_id)
         pickup, dropoff = validate_locations(pickup, dropoff)
         new_time = validate_pickup_datetime(date_text, time_text)
@@ -254,9 +196,6 @@ class TaxiSystem:
                         (Booking.CANCELLED, booking_id))
         return True
 
-    # ==================================================================
-    # Driver actions
-    # ==================================================================
     def complete_trip(self, driver_id, booking_id):
         booking = self.get_booking(booking_id)
         if booking is None or booking.driver_id != driver_id:
@@ -267,17 +206,7 @@ class TaxiSystem:
                         (Booking.COMPLETED, booking_id))
         return True
 
-    # ==================================================================
-    # Admin actions
-    # ==================================================================
     def find_clash(self, driver_id, booking):
-        """
-        Algorithm to stop double-booking a driver:
-          1. get all the driver's trips that are still 'Assigned'
-          2. skip the booking we are checking (it may already be one of them)
-          3. if any of the others overlap in time, return that trip
-          4. otherwise return None (the driver is free)
-        """
         driver_trips = self._load_bookings(
             "WHERE a.driver_id = %s AND b.status = 'Assigned'", (driver_id,))
         for trip in driver_trips:
@@ -288,7 +217,6 @@ class TaxiSystem:
         return None
 
     def get_available_drivers(self, booking_id):
-        """Drivers who are free at the time of this booking."""
         booking = self.get_booking(booking_id)
         if booking is None:
             return []
@@ -296,14 +224,6 @@ class TaxiSystem:
                 if self.find_clash(d.user_id, booking) is None]
 
     def assign_driver(self, booking_id, driver_id, admin_id):
-        """
-        Algorithm for assigning a driver:
-          1. check the person assigning really is an administrator
-          2. check the booking exists, is still active and is in the future
-          3. check the chosen user really is a driver
-          4. check the driver has no other trip at an overlapping time
-          5. save the assignment (driver, admin, time) and set status to 'Assigned'
-        """
         if not isinstance(self.get_user(admin_id), Admin):
             raise ValidationError("Only an administrator can assign drivers.")
 
@@ -326,8 +246,6 @@ class TaxiSystem:
                 f"{clash.time_text()} on {clash.date_text()}. Trips cannot overlap.")
 
         with self.db.transaction():
-            # booking_id is UNIQUE in driver_assignments, so if the booking
-            # already had a driver, that row is replaced instead of duplicated.
             self.db.execute(
                 "INSERT INTO driver_assignments (booking_id, driver_id, assigned_by) "
                 "VALUES (%s, %s, %s) "
@@ -340,7 +258,6 @@ class TaxiSystem:
         return driver
 
     def get_assignment(self, booking_id):
-        """Who assigned the driver to this booking and when (or None)."""
         return self.db.fetch_one(
             "SELECT a.*, u.name AS admin_name FROM driver_assignments a "
             "JOIN users u ON u.user_id = a.assigned_by WHERE a.booking_id = %s",
